@@ -1,158 +1,141 @@
 <div align="center">
 
-# AutoSeller - Sistema de Vendas de Veiculos
+# AutoSeller
 
-Aplicacao web para gestao de estoque, clientes, vendas e relatorios de uma concessionaria.
+### Sistema de Vendas de Veículos
+
+Aplicação web para a gestão de estoque, clientes, vendas e relatórios de uma concessionária.
+
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+![Vue.js](https://img.shields.io/badge/Vue.js_3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
-## Sobre o repositorio
+---
 
-Este repositorio e um fork do projeto [Sistema-de-vendas-veiculos](https://github.com/TiNerl/Sistema-de-vendas-veiculos), criado originalmente para o Projeto Integrador do curso de Tecnologia em Sistemas para Internet do Instituto Federal de Educacao, Ciencia e Tecnologia do Rio Grande do Norte (IFRN), Campus Currais Novos.
+## Origem e créditos
 
-**Equipe:** Ingridy Luzia Silva Candido, Jose Henrique Aviz de Farias, Maycon Douglas de Lima Silva, Nicole Gabriel Lucena de Carvalho e Paulo Guilherme Silva de Araujo.
+Este projeto teve origem no [Sistema-de-vendas-veiculos](https://github.com/TiNerl/Sistema-de-vendas-veiculos), criado para o Projeto Integrador do curso de Tecnologia em Sistemas para Internet do Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN), *Campus* Currais Novos.
 
-**Stack atual:** NestJS, Node.js e TypeScript no back-end; Vue.js 3 e TypeScript no front-end; PostgreSQL no banco de dados; Docker Compose para o ambiente local.
+**Equipe original:**
+
+- Ingridy Luzia Silva Cândido
+- José Henrique Aviz de Farias
+- Maycon Douglas de Lima Silva
+- Nicole Gabriel Lucena de Carvalho
+- Paulo Guilherme Silva de Araújo
 
 ---
 
-## Indice
+## Índice
 
-1. [O que é o sistema](#o-que-e-o-sistema)
-2. [Funcionalidades](#funcionalidades-o-que-ele-possui-ate-agora)
-3. [Novas features](#novas-features-o-que-vai-ser-adicionado)
-4. [Documentacao do projeto](#documentacao-do-projeto)
-5. [Referencias da stack](#referencias-da-stack)
-6. [Como executar](#como-executar)
+1. [Visão geral](#visão-geral)
+2. [Funcionalidades](#funcionalidades)
+3. [Tecnologias](#tecnologias)
+4. [Como executar](#como-executar)
+5. [Estrutura do projeto](#estrutura-do-projeto)
+6. [Roadmap](#roadmap)
+7. [Documentação](#documentação)
+8. [Referências](#referências)
 
 ---
 
-## O que e o sistema
+## Visão geral
 
-O Sistema Autoseller centraliza as operacoes de uma concessionaria em uma aplicacao web. Ele permite administrar usuarios e perfis de acesso, manter o cadastro de clientes e veiculos, registrar vendas e acompanhar resultados por meio de historicos e relatorios.
+O **AutoSeller** centraliza as operações de uma concessionária em uma única aplicação web. Com ele, é possível administrar usuários e perfis de acesso, manter o cadastro de clientes e veículos, registrar vendas e acompanhar resultados por meio de históricos e relatórios.
 
 O sistema possui dois perfis principais:
 
-- **Administrador:** gerencia usuarios, clientes, veiculos, vendas, descontos, relatorios e registros de auditoria.
-- **Vendedor:** consulta o estoque, atende clientes e registra vendas dentro das permissoes da propria conta.
+| Perfil | Responsabilidades |
+| --- | --- |
+| **Administrador** | Gerencia usuários, clientes, veículos, vendas, descontos, relatórios e registros de auditoria. |
+| **Vendedor** | Consulta o estoque, atende clientes e registra vendas dentro das permissões da própria conta. |
 
-Os modulos foram desenvolvidos com NestJS no back-end e Vue.js no front-end, mantendo regras de autenticacao, autorizacao e persistencia centralizadas.
+Os módulos foram desenvolvidos com NestJS no back-end e Vue.js no front-end, mantendo centralizadas as regras de autenticação, autorização e persistência.
 
 ---
 
-## Funcionalidades (o que ele possui ate agora)
+## Funcionalidades
 
-### Autenticacao e usuarios
+### Autenticação e usuários
 
 - Login com CPF e senha.
-- Senhas armazenadas com hash.
-- Autenticacao por JWT.
-- Perfis Administrador e Vendedor com rotas protegidas.
-- Cadastro, consulta, edicao e inativacao de usuarios.
-- Tela de auditoria com registro das alteracoes relevantes.
+- Armazenamento de senhas com hash.
+- Autenticação por JWT.
+- Perfis de Administrador e Vendedor com rotas protegidas.
+- Cadastro, consulta, edição e inativação de usuários.
+- Tela de auditoria com o registro das alterações relevantes.
 
 ### Clientes
 
 - Cadastro de clientes.
 - Consulta e pesquisa de clientes.
-- Edicao dos dados cadastrais.
+- Edição dos dados cadastrais.
 - Controle de clientes ativos e inativos.
 
-### Estoque de veiculos
+### Estoque de veículos
 
-- Cadastro de veiculos com marca, modelo, versao, ano, cor, quilometragem, combustivel, cambio, placa, chassi, RENAVAM e preco.
-- Validacao para impedir placa, chassi ou RENAVAM repetidos.
+- Cadastro de veículos com marca, modelo, versão, ano, cor, quilometragem, combustível, câmbio, placa, chassi, RENAVAM e preço.
+- Validação que impede a repetição de placa, chassi ou RENAVAM.
 - Listagem e consulta detalhada.
-- Filtros por marca, modelo, preco, ano, combustivel e status.
-- Status de disponivel, reservado, vendido e em manutencao.
-- Atualizacao de status pelo Administrador.
-- Protecao contra alteracao ou exclusao de veiculos vinculados a vendas.
+- Filtros por marca, modelo, preço, ano, combustível e status.
+- Status: disponível, reservado, vendido e em manutenção.
+- Atualização de status pelo Administrador.
+- Proteção contra a alteração ou exclusão de veículos vinculados a vendas.
 
 ### Vendas
 
-- Registro de vendas com cliente, veiculo e vendedor.
-- Diferentes formas e condicoes de pagamento.
-- Calculo de valor, desconto e comissao.
-- Consulta do historico de vendas por perfil.
-- Vendedores veem apenas as vendas associadas a eles.
-- Administradores podem registrar vendas para vendedores e consultar o historico completo.
-- Solicitacao de desconto pelo vendedor.
-- Fluxo de aprovacao ou rejeicao de vendas com desconto especial pelo Administrador.
-- Atualizacao do status do veiculo conforme o andamento da venda.
+- Registro de vendas com cliente, veículo e vendedor.
+- Diferentes formas e condições de pagamento.
+- Cálculo de valor, desconto e comissão.
+- Consulta do histórico de vendas de acordo com o perfil:
+  - o Vendedor vê apenas as vendas associadas a ele;
+  - o Administrador pode registrar vendas para vendedores e consultar o histórico completo.
+- Solicitação de desconto pelo Vendedor.
+- Aprovação ou rejeição, pelo Administrador, de vendas com desconto especial.
+- Atualização do status do veículo conforme o andamento da venda.
 
-### Relatorios
+### Relatórios
 
-- Relatorio de faturamento por periodo.
-- Relatorio de vendas por vendedor.
+- Faturamento por período.
+- Vendas por vendedor.
 - Consulta consolidada de desempenho.
-- Exportacao de desempenho dos vendedores em CSV.
-- Filtros por vendedor e periodo.
+- Exportação do desempenho dos vendedores em CSV.
+- Filtros por vendedor e período.
 
-### Documentacao da API
+### Documentação da API
 
-- Swagger disponivel no back-end em ambiente local.
-- Endpoints protegidos por JWT e autorizacao por perfil.
-- Validacoes de entrada e respostas de conflito, autorizacao e recurso nao encontrado.
-
----
-
-## Novas features (o que vai ser adicionado)
-
-As funcionalidades abaixo fazem parte do planejamento do Projeto Integrador ou representam evolucoes identificadas durante o desenvolvimento.
-
-### Proximas funcionalidades
-
-- [ ] Cadastro e gerenciamento de fotos dos veiculos.
-- [ ] Historico completo de entradas e saidas do estoque.
-- [ ] Cancelamento de vendas com justificativa e auditoria.
-- [ ] Dashboard grafico com indicadores operacionais.
-- [ ] Pos-venda, garantia e acompanhamento do cliente.
-- [ ] Alertas de veiculos em manutencao ou com estoque baixo.
+- Swagger disponível no back-end em ambiente local.
+- Endpoints protegidos por JWT e autorização por perfil.
+- Validações de entrada e respostas padronizadas para conflito, falta de autorização e recurso não encontrado.
 
 ---
 
-## Documentacao do projeto
+## Tecnologias
 
-### DER - Diagrama de Entidade-Relacionamento
-
-O modelo atual contem entidades relacionadas entre usuarios, clientes, veiculos, vendas, descontos, test drives e auditoria.
-
-- [Diagrama DER - PDF](docs/Diagrama%20DER%20-%20AutoSeller.pdf)
-
-### Diagrama de Caso de Uso
-
-Os casos de uso do projeto contemplam os atores Administrador e Vendedor e os modulos de usuarios, clientes, estoque, vendas e relatorios.
-
-- [Diagrama de Caso de Uso - PDF](docs/Diagrama%20de%20Caso%20de%20Uso%20-%20AutoSeller.pdf)
-
----
-
-## Referencias da stack
-
-- [Documentacao NestJS](https://docs.nestjs.com/)
-- [Documentacao Node.js](https://nodejs.org/docs/latest/api/)
-- [Documentacao PostgreSQL](https://www.postgresql.org/docs/)
-- [Documentacao Vue.js](https://vuejs.org/guide/introduction.html)
-- [Documentacao TypeScript](https://www.typescriptlang.org/docs/)
-- [Documentacao Vite](https://vite.dev/guide/)
-- [Documentacao Docker Compose](https://docs.docker.com/compose/)
-- [Documentacao Swagger](https://swagger.io/docs/)
-- [Documentacao DBeaver](https://dbeaver.com/docs/dbeaver/)
+| Camada | Tecnologias |
+| --- | --- |
+| **Back-end** | NestJS, Node.js e TypeScript |
+| **Front-end** | Vue.js 3 e TypeScript |
+| **Banco de dados** | PostgreSQL, com conexão via TypeORM |
+| **Ambiente local** | Docker Compose |
 
 ---
 
 ## Como executar
 
-### Requisitos
+### Pré-requisitos
 
-- Node.js
-- npm
+- Node.js e npm
 - Docker e Docker Compose
-- PostgreSQL, quando executado fora do Docker
+- PostgreSQL (apenas para execução fora do Docker)
 
-### Usando Docker Compose
+### Com Docker Compose
 
-1. Configure o arquivo `.env` com base em `.env.example`.
+1. Configure o arquivo `.env` com base no `.env.example`.
 2. Execute:
 
 ```bash
@@ -161,13 +144,15 @@ docker compose up --build
 
 3. Acesse:
 
-- Front-end: `http://localhost:5173`
-- API: `http://localhost:3000`
-- Documentacao Swagger: `http://localhost:3000/docs`
+| Serviço | Endereço |
+| --- | --- |
+| Front-end | http://localhost:5173 |
+| API | http://localhost:3000 |
+| Documentação Swagger | http://localhost:3000/docs |
 
-### Executando separadamente
+### Execução separada
 
-Back-end:
+**Back-end**
 
 ```bash
 cd backend
@@ -175,7 +160,7 @@ npm install
 npm run start:dev
 ```
 
-Front-end:
+**Front-end**
 
 ```bash
 cd frontend
@@ -185,13 +170,50 @@ npm run dev
 
 ---
 
-## Estrutura resumida
+## Estrutura do projeto
 
 ```text
 .
-├── backend/       # API NestJS
-├── frontend/      # Interface Vue.js
-├── docs/          # DER, planejamento e cronograma
+├── backend/            # API NestJS
+├── frontend/           # Interface Vue.js
+├── docs/               # DER, planejamento e cronograma
 ├── docker-compose.yml
 └── README.md
 ```
+
+---
+
+## Roadmap
+
+Funcionalidades previstas no planejamento do Projeto Integrador ou identificadas como evoluções durante o desenvolvimento:
+
+- [ ] Cadastro e gerenciamento de fotos dos veículos.
+- [ ] Histórico completo de entradas e saídas do estoque.
+- [ ] Cancelamento de vendas com justificativa e auditoria.
+- [ ] Dashboard gráfico com indicadores operacionais.
+- [ ] Pós-venda, garantia e acompanhamento do cliente.
+- [ ] Alertas de veículos em manutenção ou com estoque baixo.
+
+---
+
+## Documentação
+
+O modelo de dados relaciona usuários, clientes, veículos, vendas, descontos, test drives e auditoria. Os casos de uso contemplam os atores Administrador e Vendedor e os módulos de usuários, clientes, estoque, vendas e relatórios.
+
+- [Diagrama de Entidade-Relacionamento (DER) – PDF](docs/Diagrama%20DER%20-%20AutoSeller.pdf)
+- [Diagrama de Caso de Uso – PDF](docs/Diagrama%20de%20Caso%20de%20Uso%20-%20AutoSeller.pdf)
+
+---
+
+## Referências
+
+- [NestJS](https://docs.nestjs.com/)
+- [Node.js](https://nodejs.org/docs/latest/api/)
+- [PostgreSQL](https://www.postgresql.org/docs/)
+- [TypeORM](https://typeorm.io/)
+- [Vue.js](https://vuejs.org/guide/introduction.html)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [Vite](https://vite.dev/guide/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [Swagger](https://swagger.io/docs/)
+- [DBeaver](https://dbeaver.com/docs/dbeaver/)
