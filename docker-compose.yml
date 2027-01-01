@@ -4,7 +4,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: autosaller_backend
+    container_name: autoseller_backend
     ports:
       - "3000:3000"
     env_file:
@@ -20,7 +20,7 @@ services:
   # Banco de Dados (Postgresql)
   postgres:
     image: postgres:15-alpine
-    container_name: autosaller_db
+    container_name: autoseller_db
     ports:
       - "5432:5432"
     environment:
@@ -35,7 +35,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: autosaller_frontend
+    container_name: autoseller_frontend
     environment:
       VITE_API_URL: ${VITE_API_URL}
     ports:
